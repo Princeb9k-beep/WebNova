@@ -1088,8 +1088,8 @@ footer { background: #07080f; border-top: 1px solid var(--rule); padding: 4rem 5
       <h2 class="title">Let's build<br>something <em>remarkable</em></h2>
       <p class="sub">Have a project in mind? Share the details and our team will respond within one business day to arrange a complimentary consultation.</p>
       <div class="contact-pts">
-        <div class="cpt"><div class="cpt-icon">✉</div><div><div class="cpt-label">Email</div><div class="cpt-value">hello@webnova.co</div></div></div>
-        <div class="cpt"><div class="cpt-icon">☎</div><div><div class="cpt-label">Phone</div><div class="cpt-value">+1 (555) 280-9200</div></div></div>
+        <div class="cpt"><div class="cpt-icon">✉</div><div><div class="cpt-label">Email</div><div class="cpt-value"><a href="mailto:webnova052@gmail.com" style="color:inherit;text-decoration:none;">webnova052@gmail.com</a></div></div></div>
+        <div class="cpt"><div class="cpt-icon">☎</div><div><div class="cpt-label">Phone</div><div class="cpt-value">+1 (980) 251-6973</div></div></div>
         <div class="cpt"><div class="cpt-icon">◷</div><div><div class="cpt-label">Office Hours</div><div class="cpt-value">Monday – Friday, 9am – 6pm EST</div></div></div>
         <div class="cpt"><div class="cpt-icon">⊕</div><div><div class="cpt-label">Location</div><div class="cpt-value">Remote-first studio, serving clients worldwide</div></div></div>
       </div>
@@ -1153,7 +1153,7 @@ footer { background: #07080f; border-top: 1px solid var(--rule); padding: 4rem 5
         <ul>
           <li><a href="#contact">Project Inquiry</a></li>
           <li><a href="#pricing">View Packages</a></li>
-          <li><a href="mailto:hello@webnova.co">hello@webnova.co</a></li>
+          <li><a href="mailto:webnova052@gmail.com">webnova052@gmail.com</a></li>
         </ul>
       </div>
     </div>
@@ -1215,15 +1215,27 @@ if (se) statsObs.observe(se);
 
 function submitForm() {
   const fname = document.getElementById('fname').value.trim();
+  const lname = document.getElementById('lname').value.trim();
   const email = document.getElementById('email').value.trim();
+  const company = document.getElementById('company').value.trim();
+  const service = document.getElementById('service').value;
+  const message = document.getElementById('message').value.trim();
   if (!fname || !email) { alert('Please provide your name and email address.'); return; }
+
+  const subject = encodeURIComponent('Project Inquiry from ' + fname + ' ' + lname);
+  const body = encodeURIComponent(
+    'Name: ' + fname + ' ' + lname + '\n' +
+    'Email: ' + email + '\n' +
+    'Company: ' + (company || 'N/A') + '\n' +
+    'Service: ' + (service || 'N/A') + '\n\n' +
+    'Project Brief:\n' + (message || 'N/A')
+  );
+
+  window.location.href = 'mailto:webnova052@gmail.com?subject=' + subject + '&body=' + body;
+
   const toast = document.getElementById('toast');
   toast.classList.add('show');
-  setTimeout(() => toast.classList.remove('show'), 5000);
-  ['fname','lname','email','company','service','message'].forEach(id => {
-    const el = document.getElementById(id);
-    if (el) el.tagName === 'SELECT' ? el.selectedIndex = 0 : el.value = '';
-  });
+  setTimeout(() => toast.classList.remove('show'), 4000);
 }
 </script>
 </body>
